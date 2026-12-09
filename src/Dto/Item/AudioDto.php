@@ -18,6 +18,8 @@ class AudioDto extends AbstractWorkDto
     /** Physical carrier e.g. "Cylinder", "LP", "Cassette", "Digital" */
     public ?string $medium = null;
     public ?string $duration = null;
+    /** Length in seconds, measured from the decoded file; $duration stays as the source's display string. */
+    public ?float $durationSeconds = null;
     public bool $hasTranscription = false;
 
     public static function contentType(): string

@@ -5,7 +5,8 @@ declare(strict_types=1);
 namespace Survos\DataContracts\Dto\Periodical;
 
 /**
- * Where a segment came from: a box on a scanned page, or, for a born-digital article, a byte range in a text field.
+ * Where a segment came from: a box on a scanned page, or, for a born-digital article, a byte range in a text field,
+ * or, for audio and video, a time range in seconds from the start of the original media (see TranscriptDto).
  */
 final readonly class SegmentAnchorDto
 {
@@ -21,6 +22,9 @@ final readonly class SegmentAnchorDto
         public ?string $field = null,
         public ?int $from = null,
         public ?int $to = null,
+        /** Seconds from the start of the original media file (audio/video), as floats. */
+        public ?float $start = null,
+        public ?float $end = null,
     ) {
     }
 
@@ -31,6 +35,7 @@ final readonly class SegmentAnchorDto
             isset($data['page']) ? (int) $data['page'] : null, $data['box'] ?? null,
             isset($data['printed']) ? (string) $data['printed'] : null, $data['sourceBlockId'] ?? null,
             $data['field'] ?? null, isset($data['from']) ? (int) $data['from'] : null, isset($data['to']) ? (int) $data['to'] : null,
+            isset($data['start']) ? (float) $data['start'] : null, isset($data['end']) ? (float) $data['end'] : null,
         );
     }
 
